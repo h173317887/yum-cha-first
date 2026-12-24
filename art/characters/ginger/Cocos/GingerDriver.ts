@@ -125,14 +125,22 @@ export function aim(sk,name,x,y){
  const count=Math.round(anim.duration*60)
  const frames=Array.from({length:count+1},(_,i)=>sample(name,i/60,opts).b)
  const names=['Head','IrisR','IrisL','BrowR','BrowL','EarR','EarL','Bell','Bow']
- if(name==='look')names.push('WristL','WristR','ArmL','ArmR')
+ if(name==='look') names.push('ArmL','ArmR')
+ else names.splice(names.indexOf('EarR'),2) // Keep the folded-ear keyframes in sad.
  const tracks=anim.bones.filter(t=>!names.includes(sk.bones[t.bone].name))
  for(let key of names){
   const bone=sk.bones.findIndex(b=>b.name===key)
   if(bone<0)throw Error('Missing Ginger12 bone '+key)
   let row={bone,translate:[],rotate:[],scale:[],shear:[],translateX:[],translateY:[],scaleX:[],scaleY:[],shearX:[],shearY:[],inherit:[]}
   for(let i=0;i<=count;i++){
-   const a=frames[i][key],b=rest[key],keyAt=(value)=>({time:i/60,value,curve:'linear'})
+   let a=frames[i][key],b=rest[key]
+   if(key==='ArmL'||key==='ArmR'){
+    // The wrist is now a child of the arm. Move only the arm in look.
+    const [x,y,r]=frames[i]['Wrist'+key.slice(-1)]
+    b=[0,0,0,1,1]
+    a=[x,y*.76,r*.8,1+Math.max(0,-y)*.001,1]
+   }
+   const keyAt=(value)=>({time:i/60,value,curve:'linear'})
    row.translate.push(keyAt([a[0]-b[0],a[1]-b[1]]))
    row.rotate.push(keyAt([a[2]-b[2]]))
    row.scale.push(keyAt([a[3]/b[3],a[4]/b[4]]))

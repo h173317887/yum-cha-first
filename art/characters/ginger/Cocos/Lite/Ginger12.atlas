@@ -1,201 +1,573 @@
 Ginger12.png
 size: 1024, 1024
 filter: Linear, Linear
-ArmL
-bounds: 365, 229, 90, 146
-ArmR
-bounds: 837, 141, 90, 146
 Bell
-bounds: 500, 550, 75, 71
+bounds: 61, 556, 75, 71
 Bow
-bounds: 687, 106, 148, 117
+bounds: 843, 2, 148, 117
 BrowL
-bounds: 131, 786, 37, 14
+bounds: 806, 975, 37, 14
 BrowR
-bounds: 131, 786, 37, 14
+bounds: 806, 975, 37, 14
+CurlL1
+bounds: 492, 953, 25, 16
+CurlL10
+bounds: 212, 975, 26, 15
+CurlL11
+bounds: 242, 975, 26, 15
+CurlL12
+bounds: 272, 975, 26, 15
+CurlL13
+bounds: 302, 975, 26, 15
+CurlL14
+bounds: 332, 975, 26, 15
+CurlL15
+bounds: 362, 975, 26, 15
+CurlL16
+bounds: 392, 975, 26, 15
+CurlL17
+bounds: 422, 975, 26, 15
+CurlL18
+bounds: 452, 975, 26, 15
+CurlL19
+bounds: 482, 975, 26, 15
+CurlL2
+bounds: 521, 953, 25, 16
+CurlL20
+bounds: 512, 975, 26, 15
+CurlL21
+bounds: 542, 975, 26, 15
+CurlL22
+bounds: 572, 975, 26, 15
+CurlL23
+bounds: 602, 975, 26, 15
+CurlL24
+bounds: 632, 975, 26, 15
+CurlL25
+bounds: 662, 975, 26, 15
+CurlL26
+bounds: 692, 975, 26, 15
+CurlL27
+bounds: 692, 975, 26, 15
+CurlL28
+bounds: 692, 975, 26, 15
+CurlL3
+bounds: 136, 953, 26, 17
+CurlL4
+bounds: 550, 953, 25, 16
+CurlL5
+bounds: 166, 953, 26, 17
+CurlL6
+bounds: 579, 953, 25, 16
+CurlL7
+bounds: 346, 953, 26, 16
+CurlL8
+bounds: 1021, 2, 1, 1
+CurlL9
+bounds: 1021, 2, 1, 1
+CurlR1
+bounds: 376, 953, 25, 16
+CurlR10
+bounds: 724, 953, 26, 15
+CurlR11
+bounds: 754, 953, 26, 15
+CurlR12
+bounds: 784, 953, 26, 15
+CurlR13
+bounds: 814, 953, 26, 15
+CurlR14
+bounds: 844, 953, 26, 15
+CurlR15
+bounds: 874, 953, 26, 15
+CurlR16
+bounds: 904, 953, 26, 15
+CurlR17
+bounds: 934, 953, 26, 15
+CurlR18
+bounds: 964, 953, 26, 15
+CurlR19
+bounds: 994, 953, 26, 15
+CurlR2
+bounds: 405, 953, 25, 16
+CurlR20
+bounds: 2, 975, 26, 15
+CurlR21
+bounds: 32, 975, 26, 15
+CurlR22
+bounds: 62, 975, 26, 15
+CurlR23
+bounds: 92, 975, 26, 15
+CurlR24
+bounds: 122, 975, 26, 15
+CurlR25
+bounds: 152, 975, 26, 15
+CurlR26
+bounds: 182, 975, 26, 15
+CurlR27
+bounds: 182, 975, 26, 15
+CurlR28
+bounds: 182, 975, 26, 15
+CurlR3
+bounds: 76, 953, 26, 17
+CurlR4
+bounds: 434, 953, 25, 16
+CurlR5
+bounds: 106, 953, 26, 17
+CurlR6
+bounds: 463, 953, 25, 16
+CurlR7
+bounds: 286, 953, 26, 16
+CurlR8
+bounds: 1021, 2, 1, 1
+CurlR9
+bounds: 1021, 2, 1, 1
 EarL
-bounds: 542, 106, 143, 135
+bounds: 696, 2, 143, 135
 EarR
-bounds: 845, 2, 146, 137
+bounds: 546, 2, 146, 137
 Face
 bounds: 2, 2, 361, 260
+Flop0_0
+bounds: 1021, 2, 1, 1
+Flop0_1
+bounds: 1021, 2, 1, 1
+Flop0_10
+bounds: 2, 859, 60, 32
+Flop0_11
+bounds: 776, 815, 61, 34
+Flop0_12
+bounds: 465, 815, 62, 36
+Flop0_13
+bounds: 227, 815, 64, 38
+Flop0_14
+bounds: 795, 762, 65, 40
+Flop0_2
+bounds: 1021, 2, 1, 1
+Flop0_3
+bounds: 1021, 2, 1, 1
+Flop0_4
+bounds: 503, 926, 53, 19
+Flop0_5
+bounds: 207, 926, 54, 22
+Flop0_6
+bounds: 645, 895, 55, 24
+Flop0_7
+bounds: 446, 895, 56, 26
+Flop0_8
+bounds: 681, 859, 57, 28
+Flop0_9
+bounds: 360, 859, 59, 30
+Flop1_0
+bounds: 1021, 2, 1, 1
+Flop1_1
+bounds: 1021, 2, 1, 1
+Flop1_10
+bounds: 66, 859, 60, 32
+Flop1_11
+bounds: 841, 815, 61, 34
+Flop1_12
+bounds: 531, 815, 62, 36
+Flop1_13
+bounds: 295, 815, 64, 38
+Flop1_14
+bounds: 864, 762, 65, 40
+Flop1_2
+bounds: 1021, 2, 1, 1
+Flop1_3
+bounds: 1021, 2, 1, 1
+Flop1_4
+bounds: 560, 926, 53, 19
+Flop1_5
+bounds: 265, 926, 54, 22
+Flop1_6
+bounds: 704, 895, 55, 24
+Flop1_7
+bounds: 506, 895, 56, 26
+Flop1_8
+bounds: 619, 859, 58, 28
+Flop1_9
+bounds: 423, 859, 59, 30
+ForeL0
+bounds: 77, 762, 71, 49
+ForeL1
+bounds: 825, 702, 70, 50
+ForeL10
+bounds: 2, 633, 55, 65
+ForeL11
+bounds: 793, 556, 55, 67
+ForeL12
+bounds: 587, 556, 55, 68
+ForeL13
+bounds: 322, 556, 56, 70
+ForeL14
+bounds: 201, 556, 57, 71
+ForeL15
+bounds: 910, 468, 58, 73
+ForeL16
+bounds: 725, 468, 59, 75
+ForeL17
+bounds: 598, 468, 60, 77
+ForeL18
+bounds: 407, 468, 62, 79
+ForeL19
+bounds: 274, 468, 63, 81
+ForeL2
+bounds: 605, 702, 69, 52
+ForeL20
+bounds: 139, 468, 64, 83
+ForeL21
+bounds: 2, 468, 65, 84
+ForeL22
+bounds: 770, 372, 66, 86
+ForeL23
+bounds: 629, 372, 67, 88
+ForeL24
+bounds: 424, 372, 67, 89
+ForeL25
+bounds: 218, 372, 68, 91
+ForeL26
+bounds: 74, 372, 68, 92
+ForeL27
+bounds: 843, 266, 68, 94
+ForeL28
+bounds: 635, 266, 68, 95
+ForeL3
+bounds: 390, 702, 67, 53
+ForeL4
+bounds: 181, 702, 65, 55
+ForeL5
+bounds: 957, 633, 63, 56
+ForeL6
+bounds: 758, 633, 61, 58
+ForeL7
+bounds: 566, 633, 59, 60
+ForeL8
+bounds: 442, 633, 57, 62
+ForeL9
+bounds: 121, 633, 56, 63
+ForeR0
+bounds: 2, 762, 71, 49
+ForeR1
+bounds: 751, 702, 70, 50
+ForeR10
+bounds: 943, 556, 55, 65
+ForeR11
+bounds: 734, 556, 55, 67
+ForeR12
+bounds: 528, 556, 55, 68
+ForeR13
+bounds: 262, 556, 56, 70
+ForeR14
+bounds: 140, 556, 57, 71
+ForeR15
+bounds: 848, 468, 58, 73
+ForeR16
+bounds: 662, 468, 59, 75
+ForeR17
+bounds: 534, 468, 60, 77
+ForeR18
+bounds: 341, 468, 62, 79
+ForeR19
+bounds: 207, 468, 63, 81
+ForeR2
+bounds: 532, 702, 69, 52
+ForeR20
+bounds: 71, 468, 64, 83
+ForeR21
+bounds: 903, 372, 65, 84
+ForeR22
+bounds: 700, 372, 66, 86
+ForeR23
+bounds: 558, 372, 67, 88
+ForeR24
+bounds: 353, 372, 67, 89
+ForeR25
+bounds: 146, 372, 68, 91
+ForeR26
+bounds: 2, 372, 68, 92
+ForeR27
+bounds: 771, 266, 68, 94
+ForeR28
+bounds: 563, 266, 68, 95
+ForeR3
+bounds: 319, 702, 67, 53
+ForeR4
+bounds: 112, 702, 65, 55
+ForeR5
+bounds: 890, 633, 63, 56
+ForeR6
+bounds: 693, 633, 61, 58
+ForeR7
+bounds: 503, 633, 59, 60
+ForeR8
+bounds: 381, 633, 57, 62
+ForeR9
+bounds: 61, 633, 56, 63
 Grin1
-bounds: 73, 979, 75, 23
+bounds: 863, 895, 75, 23
 Grin2
-bounds: 277, 351, 75, 24
+bounds: 566, 895, 75, 24
 Grin3
-bounds: 2, 951, 75, 26
+bounds: 235, 895, 75, 26
 Grin4
-bounds: 64, 835, 75, 28
+bounds: 540, 859, 75, 28
 Grin5
-bounds: 64, 802, 75, 31
+bounds: 130, 859, 75, 31
 Grin6
-bounds: 131, 749, 75, 35
+bounds: 697, 815, 75, 35
 IrisL
-bounds: 728, 315, 49, 54
+bounds: 57, 702, 51, 56
 IrisR
-bounds: 2, 424, 49, 54
+bounds: 2, 702, 51, 56
 LashL
-bounds: 2, 883, 67, 38
+bounds: 156, 815, 67, 38
 LashR
-bounds: 2, 883, 67, 38
+bounds: 156, 815, 67, 38
 Laugh
-bounds: 344, 463, 83, 69
+bounds: 382, 556, 83, 69
 Nose
-bounds: 460, 645, 26, 17
+bounds: 46, 953, 26, 17
 Omouth
-bounds: 306, 616, 22, 26
+bounds: 995, 2, 22, 26
 Part1
-bounds: 82, 923, 72, 22
+bounds: 61, 926, 72, 22
 Part2
-bounds: 156, 922, 66, 22
+bounds: 137, 926, 66, 22
 Part3
-bounds: 754, 468, 60, 23
+bounds: 942, 895, 60, 23
 Part4
-bounds: 779, 258, 55, 23
+bounds: 2, 926, 55, 23
 Part5
-bounds: 817, 379, 49, 24
+bounds: 763, 895, 49, 24
 Part6
-bounds: 639, 243, 43, 25
-PawL_0
-bounds: 2, 264, 97, 71
-PawL_1
-bounds: 754, 493, 96, 72
-PawL_10
-bounds: 653, 543, 62, 78
-PawL_11
-bounds: 489, 623, 60, 79
-PawL_12
-bounds: 306, 692, 59, 80
-PawL_13
-bounds: 69, 719, 60, 81
-PawL_14
-bounds: 242, 616, 62, 81
-PawL_15
-bounds: 586, 481, 65, 82
-PawL_16
-bounds: 950, 493, 69, 83
-PawL_17
-bounds: 269, 452, 73, 84
-PawL_18
-bounds: 283, 264, 77, 84
-PawL_19
-bounds: 200, 264, 81, 85
-PawL_2
-bounds: 85, 337, 94, 72
-PawL_20
-bounds: 817, 405, 84, 86
-PawL_21
-bounds: 639, 315, 87, 87
-PawL_22
-bounds: 457, 243, 89, 87
-PawL_23
-bounds: 687, 225, 90, 88
-PawL_24
-bounds: 929, 141, 90, 89
-PawL_3
-bounds: 85, 411, 92, 73
-PawL_4
-bounds: 179, 425, 88, 74
-PawL_5
-bounds: 92, 486, 84, 75
-PawL_6
-bounds: 88, 563, 80, 75
-PawL_7
-bounds: 344, 534, 75, 76
-PawL_8
-bounds: 170, 587, 70, 77
-PawL_9
-bounds: 421, 565, 66, 78
-PawR_0
-bounds: 101, 264, 97, 71
-PawR_1
-bounds: 852, 493, 96, 72
-PawR_10
-bounds: 577, 565, 62, 78
-PawR_11
-bounds: 398, 645, 60, 79
-PawR_12
-bounds: 220, 699, 59, 80
-PawR_13
-bounds: 2, 800, 60, 81
-PawR_14
-bounds: 156, 666, 62, 81
-PawR_15
-bounds: 2, 716, 65, 82
-PawR_16
-bounds: 429, 480, 69, 83
-PawR_17
-bounds: 178, 501, 73, 84
-PawR_18
-bounds: 371, 377, 77, 84
-PawR_19
-bounds: 2, 337, 81, 85
-PawR_2
-bounds: 181, 351, 94, 72
-PawR_20
-bounds: 903, 405, 84, 86
-PawR_21
-bounds: 728, 379, 87, 87
-PawR_22
-bounds: 548, 243, 89, 87
-PawR_23
-bounds: 779, 289, 90, 88
-PawR_24
-bounds: 929, 232, 90, 89
-PawR_3
-bounds: 277, 377, 92, 73
-PawR_4
-bounds: 2, 486, 88, 74
-PawR_5
-bounds: 2, 562, 84, 75
-PawR_6
-bounds: 2, 639, 80, 75
-PawR_7
-bounds: 253, 538, 75, 76
-PawR_8
-bounds: 84, 640, 70, 77
-PawR_9
-bounds: 330, 612, 66, 78
+bounds: 979, 266, 43, 25
 Pout1
-bounds: 71, 894, 74, 27
+bounds: 2, 895, 74, 27
 Pout2
-bounds: 2, 979, 69, 27
+bounds: 80, 895, 69, 27
 Pout3
-bounds: 79, 951, 64, 26
+bounds: 314, 895, 64, 26
 Pout4
-bounds: 147, 894, 60, 26
+bounds: 382, 895, 60, 26
 Pout5
-bounds: 871, 289, 55, 28
+bounds: 742, 859, 55, 28
 Pout6
-bounds: 145, 947, 50, 30
-Reach1
-bounds: 655, 468, 97, 73
-Reach2
-bounds: 556, 404, 97, 75
-Reach3
-bounds: 457, 332, 97, 78
-Reach4
-bounds: 871, 323, 97, 80
+bounds: 486, 859, 50, 30
+ReachBack1
+bounds: 899, 702, 70, 50
+ReachBack11
+bounds: 469, 556, 55, 69
+ReachBack13
+bounds: 2, 556, 55, 73
+ReachBack14
+bounds: 788, 468, 56, 75
+ReachBack16
+bounds: 473, 468, 57, 79
+ReachBack19
+bounds: 840, 372, 59, 85
+ReachBack2
+bounds: 678, 702, 69, 52
+ReachBack21
+bounds: 495, 372, 59, 89
+ReachBack22
+bounds: 290, 372, 59, 91
+ReachBack23
+bounds: 915, 266, 60, 93
+ReachBack24
+bounds: 707, 266, 60, 95
+ReachBack25
+bounds: 499, 266, 60, 96
+ReachBack26
+bounds: 435, 266, 60, 98
+ReachBack27
+bounds: 371, 266, 60, 99
+ReachBack28
+bounds: 307, 266, 60, 101
+ReachBack3
+bounds: 461, 702, 67, 53
+ReachBack4
+bounds: 250, 702, 65, 55
+ReachBack5
+bounds: 823, 633, 63, 57
+ReachBack6
+bounds: 629, 633, 60, 59
+ReachBack8
+bounds: 181, 633, 56, 63
+ReachFur1
+bounds: 608, 953, 25, 16
+ReachFur11
+bounds: 617, 926, 24, 19
+ReachFur13
+bounds: 645, 926, 24, 19
+ReachFur14
+bounds: 953, 926, 24, 19
+ReachFur16
+bounds: 673, 926, 24, 19
+ReachFur19
+bounds: 701, 926, 24, 19
+ReachFur2
+bounds: 695, 953, 25, 16
+ReachFur21
+bounds: 925, 926, 24, 19
+ReachFur22
+bounds: 729, 926, 24, 19
+ReachFur23
+bounds: 897, 926, 24, 19
+ReachFur24
+bounds: 757, 926, 24, 19
+ReachFur25
+bounds: 869, 926, 24, 19
+ReachFur26
+bounds: 785, 926, 24, 19
+ReachFur27
+bounds: 841, 926, 24, 19
+ReachFur28
+bounds: 813, 926, 24, 19
+ReachFur3
+bounds: 196, 953, 26, 17
+ReachFur4
+bounds: 666, 953, 25, 16
+ReachFur5
+bounds: 226, 953, 26, 17
+ReachFur6
+bounds: 637, 953, 25, 16
+ReachFur8
+bounds: 1021, 2, 1, 1
 SadMouth
-bounds: 779, 225, 49, 31
+bounds: 209, 859, 49, 31
 Scarf
-bounds: 542, 2, 301, 102
+bounds: 2, 266, 301, 102
 SmileL
-bounds: 71, 865, 75, 27
+bounds: 897, 859, 75, 27
 SmileMouth
-bounds: 2, 923, 78, 26
+bounds: 153, 895, 78, 26
 SmileR
-bounds: 71, 865, 75, 27
+bounds: 897, 859, 75, 27
 Tail
-bounds: 365, 2, 175, 225
+bounds: 367, 2, 175, 225
+TurnL0
+bounds: 316, 953, 26, 16
+TurnL1
+bounds: 492, 953, 25, 16
+TurnL10
+bounds: 887, 975, 36, 11
+TurnL11
+bounds: 764, 975, 38, 14
+TurnL12
+bounds: 2, 953, 40, 18
+TurnL13
+bounds: 369, 926, 42, 21
+TurnL14
+bounds: 816, 895, 43, 24
+TurnL15
+bounds: 849, 859, 44, 28
+TurnL16
+bounds: 311, 859, 45, 31
+TurnL17
+bounds: 955, 815, 45, 33
+TurnL18
+bounds: 647, 815, 46, 36
+TurnL19
+bounds: 414, 815, 47, 37
+TurnL2
+bounds: 521, 953, 25, 16
+TurnL20
+bounds: 105, 815, 47, 39
+TurnL21
+bounds: 2, 815, 48, 40
+TurnL22
+bounds: 689, 762, 49, 41
+TurnL23
+bounds: 742, 762, 49, 41
+TurnL24
+bounds: 530, 762, 49, 42
+TurnL25
+bounds: 314, 762, 50, 42
+TurnL26
+bounds: 368, 762, 50, 42
+TurnL27
+bounds: 422, 762, 50, 42
+TurnL28
+bounds: 476, 762, 50, 42
+TurnL3
+bounds: 136, 953, 26, 17
+TurnL4
+bounds: 550, 953, 25, 16
+TurnL5
+bounds: 166, 953, 26, 17
+TurnL6
+bounds: 474, 926, 25, 20
+TurnL7
+bounds: 415, 926, 26, 21
+TurnL8
+bounds: 2, 994, 24, 4
+TurnL9
+bounds: 958, 975, 27, 6
+TurnR0
+bounds: 256, 953, 26, 16
+TurnR1
+bounds: 376, 953, 25, 16
+TurnR10
+bounds: 847, 975, 36, 11
+TurnR11
+bounds: 722, 975, 38, 14
+TurnR12
+bounds: 981, 926, 40, 18
+TurnR13
+bounds: 323, 926, 42, 21
+TurnR14
+bounds: 976, 859, 43, 24
+TurnR15
+bounds: 801, 859, 44, 28
+TurnR16
+bounds: 262, 859, 45, 31
+TurnR17
+bounds: 906, 815, 45, 33
+TurnR18
+bounds: 597, 815, 46, 36
+TurnR19
+bounds: 363, 815, 47, 37
+TurnR2
+bounds: 405, 953, 25, 16
+TurnR20
+bounds: 54, 815, 47, 39
+TurnR21
+bounds: 933, 762, 48, 40
+TurnR22
+bounds: 583, 762, 49, 41
+TurnR23
+bounds: 636, 762, 49, 41
+TurnR24
+bounds: 973, 702, 49, 42
+TurnR25
+bounds: 972, 468, 50, 42
+TurnR26
+bounds: 152, 762, 50, 42
+TurnR27
+bounds: 206, 762, 50, 42
+TurnR28
+bounds: 260, 762, 50, 42
+TurnR3
+bounds: 76, 953, 26, 17
+TurnR4
+bounds: 434, 953, 25, 16
+TurnR5
+bounds: 106, 953, 26, 17
+TurnR6
+bounds: 445, 926, 25, 20
+TurnR7
+bounds: 985, 762, 26, 21
+TurnR8
+bounds: 989, 975, 24, 4
+TurnR9
+bounds: 927, 975, 27, 6
 WhiskersL
-bounds: 500, 481, 84, 67
+bounds: 646, 556, 84, 67
 WhiskersR
-bounds: 450, 412, 87, 66
+bounds: 852, 556, 87, 66
 WhiteL
-bounds: 655, 404, 66, 62
+bounds: 311, 633, 66, 62
 WhiteR
-bounds: 556, 332, 66, 62
+bounds: 241, 633, 66, 62
 Yawn
-bounds: 970, 323, 49, 63
+bounds: 972, 372, 49, 63
