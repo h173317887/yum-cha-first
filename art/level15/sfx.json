@@ -1,0 +1,137 @@
+[
+  {
+    "id": "bamboo",
+    "name": "抬起顶笼",
+    "trigger": "按下有效顶笼，轻敲竹沿",
+    "gain": 0.64,
+    "cooldownMs": 90,
+    "loop": false,
+    "durationMs": 140
+  },
+  {
+    "id": "porcelain",
+    "name": "取拼盘",
+    "trigger": "按下非空盘格，轻触细瓷",
+    "gain": 0.62,
+    "cooldownMs": 90,
+    "loop": false,
+    "durationMs": 199
+  },
+  {
+    "id": "serve",
+    "name": "直接交单",
+    "trigger": "手动送达票面，气泡轻响",
+    "gain": 0.64,
+    "cooldownMs": 75,
+    "loop": false,
+    "durationMs": 154
+  },
+  {
+    "id": "plate",
+    "name": "暂存落碟",
+    "trigger": "落入空碟，短瓷磕碰",
+    "gain": 0.78,
+    "cooldownMs": 85,
+    "loop": false,
+    "durationMs": 158
+  },
+  {
+    "id": "stamp",
+    "name": "猫爪盖章",
+    "trigger": "整桌配齐，印爪接触纸面",
+    "gain": 0.88,
+    "cooldownMs": 125,
+    "loop": false,
+    "durationMs": 198
+  },
+  {
+    "id": "paper",
+    "name": "抽换纸票",
+    "trigger": "换票或展开后单，一组一次",
+    "gain": 0.52,
+    "cooldownMs": 150,
+    "loop": false,
+    "durationMs": 256
+  },
+  {
+    "id": "auto_1",
+    "name": "连送第一份",
+    "trigger": "备餐碟自动交付，落点略升",
+    "gain": 0.62,
+    "cooldownMs": 55,
+    "loop": false,
+    "durationMs": 131
+  },
+  {
+    "id": "auto_2",
+    "name": "连送第二份",
+    "trigger": "第二份及以后，再升一点",
+    "gain": 0.65,
+    "cooldownMs": 55,
+    "loop": false,
+    "durationMs": 119
+  },
+  {
+    "id": "blocked",
+    "name": "满碟暂拒",
+    "trigger": "仅拦住本次取餐，短木敲",
+    "gain": 0.72,
+    "cooldownMs": 250,
+    "loop": false,
+    "durationMs": 219
+  },
+  {
+    "id": "stuck",
+    "name": "暂时上不了菜",
+    "trigger": "确实没有合法动作，低木双响",
+    "gain": 0.64,
+    "cooldownMs": 1000,
+    "loop": false,
+    "durationMs": 808
+  },
+  {
+    "id": "undo",
+    "name": "撤回",
+    "trigger": "上一回合恢复时，短促回吸",
+    "gain": 0.61,
+    "cooldownMs": 130,
+    "loop": false,
+    "durationMs": 248
+  },
+  {
+    "id": "hint",
+    "name": "橘猫提示",
+    "trigger": "找到可靠解法且目标显现，小铜铃",
+    "gain": 0.61,
+    "cooldownMs": 650,
+    "loop": false,
+    "durationMs": 617
+  },
+  {
+    "id": "ui",
+    "name": "按钮确认",
+    "trigger": "普通按钮松手生效，短按键声",
+    "gain": 0.54,
+    "cooldownMs": 90,
+    "loop": false,
+    "durationMs": 130
+  },
+  {
+    "id": "close",
+    "name": "今日收档",
+    "trigger": "末单盖印后，木招牌翻面",
+    "gain": 0.82,
+    "cooldownMs": 1500,
+    "loop": false,
+    "durationMs": 656
+  },
+  {
+    "id": "tea",
+    "name": "茶楼环境",
+    "trigger": "远处人声与杯碟，单独循环",
+    "gain": 0.1,
+    "cooldownMs": 0,
+    "loop": true,
+    "durationMs": 10000
+  }
+]
