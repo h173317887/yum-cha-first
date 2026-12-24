@@ -124,14 +124,5 @@
     "cooldownMs": 1500,
     "loop": false,
     "durationMs": 656
-  },
-  {
-    "id": "tea",
-    "name": "茶楼环境",
-    "trigger": "远处人声与杯碟，单独循环",
-    "gain": 0.1,
-    "cooldownMs": 0,
-    "loop": true,
-    "durationMs": 10000
   }
 ]
