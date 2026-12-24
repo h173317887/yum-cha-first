@@ -1,9 +1,9 @@
 {
   "id": "morning",
   "name": "早茶开档",
-  "trigger": "轻柔拨弦与钢琴，独立开关",
+  "trigger": "轻快广式小曲，独立开关",
   "gain": 0.16,
   "cooldownMs": 0,
   "loop": true,
-  "durationMs": 48000
+  "durationMs": 26182
 }
