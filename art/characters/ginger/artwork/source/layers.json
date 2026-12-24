@@ -1,0 +1,794 @@
+[
+  {
+    "id": "Tail",
+    "bone": "Tail",
+    "x": 416,
+    "y": 368,
+    "slot": "Tail",
+    "hidden": true
+  },
+  {
+    "id": "Scarf",
+    "bone": "Neck",
+    "x": 296,
+    "y": 359,
+    "slot": "Scarf",
+    "hidden": false
+  },
+  {
+    "id": "Bow",
+    "bone": "Bow",
+    "x": 149,
+    "y": 319,
+    "slot": "Bow",
+    "hidden": false
+  },
+  {
+    "id": "EarR",
+    "bone": "EarR",
+    "x": 180,
+    "y": 165,
+    "slot": "EarR",
+    "hidden": false
+  },
+  {
+    "id": "EarL",
+    "bone": "EarL",
+    "x": 408,
+    "y": 150,
+    "slot": "EarL",
+    "hidden": false
+  },
+  {
+    "id": "Face",
+    "bone": "Head",
+    "x": 296,
+    "y": 315,
+    "slot": "Face",
+    "hidden": false
+  },
+  {
+    "id": "WhiskersR",
+    "bone": "WhiskersR",
+    "x": 172,
+    "y": 278,
+    "slot": "WhiskersR",
+    "hidden": false
+  },
+  {
+    "id": "WhiskersL",
+    "bone": "WhiskersL",
+    "x": 425,
+    "y": 270,
+    "slot": "WhiskersL",
+    "hidden": false
+  },
+  {
+    "id": "BrowR",
+    "bone": "BrowR",
+    "x": 228,
+    "y": 185,
+    "slot": "BrowR",
+    "hidden": false
+  },
+  {
+    "id": "WhiteR",
+    "bone": "LidR",
+    "x": 231,
+    "y": 249,
+    "slot": "WhiteR",
+    "hidden": false
+  },
+  {
+    "id": "IrisR",
+    "bone": "IrisR",
+    "x": 237,
+    "y": 253,
+    "slot": "IrisR",
+    "hidden": false
+  },
+  {
+    "id": "LashR",
+    "bone": "LidR",
+    "x": 231,
+    "y": 249,
+    "slot": "LashR",
+    "hidden": false
+  },
+  {
+    "id": "SmileR",
+    "bone": "SmileR",
+    "x": 231,
+    "y": 249,
+    "slot": "SmileR",
+    "hidden": false
+  },
+  {
+    "id": "BrowL",
+    "bone": "BrowL",
+    "x": 368,
+    "y": 176,
+    "slot": "BrowL",
+    "hidden": false
+  },
+  {
+    "id": "WhiteL",
+    "bone": "LidL",
+    "x": 371,
+    "y": 240,
+    "slot": "WhiteL",
+    "hidden": false
+  },
+  {
+    "id": "IrisL",
+    "bone": "IrisL",
+    "x": 365,
+    "y": 244,
+    "slot": "IrisL",
+    "hidden": false
+  },
+  {
+    "id": "LashL",
+    "bone": "LidL",
+    "x": 371,
+    "y": 240,
+    "slot": "LashL",
+    "hidden": false
+  },
+  {
+    "id": "SmileL",
+    "bone": "SmileL",
+    "x": 371,
+    "y": 240,
+    "slot": "SmileL",
+    "hidden": false
+  },
+  {
+    "id": "SmileMouth",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": false
+  },
+  {
+    "id": "SadMouth",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Omouth",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Laugh",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Yawn",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Pout1",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Part1",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Grin1",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Pout2",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Part2",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Grin2",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Pout3",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Part3",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Grin3",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Pout4",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Part4",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Grin4",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Pout5",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Part5",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Grin5",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Pout6",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Part6",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Grin6",
+    "bone": "Mouth",
+    "x": 303,
+    "y": 272,
+    "slot": "Mouth",
+    "hidden": true
+  },
+  {
+    "id": "Nose",
+    "bone": "Head",
+    "x": 296,
+    "y": 315,
+    "slot": "Nose",
+    "hidden": false
+  },
+  {
+    "id": "ArmR",
+    "bone": "ArmR",
+    "x": 185,
+    "y": 368,
+    "slot": "ArmR",
+    "hidden": false
+  },
+  {
+    "id": "ArmL",
+    "bone": "ArmL",
+    "x": 405,
+    "y": 368,
+    "slot": "ArmL",
+    "hidden": false
+  },
+  {
+    "id": "Bell",
+    "bone": "Bell",
+    "x": 298,
+    "y": 347,
+    "slot": "Bell",
+    "hidden": false
+  },
+  {
+    "id": "PawR_0",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": false
+  },
+  {
+    "id": "PawR_1",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_2",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_3",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_4",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_5",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_6",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_7",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_8",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_9",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_10",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_11",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_12",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_13",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_14",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_15",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_16",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_17",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_18",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_19",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_20",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_21",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_22",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_23",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawR_24",
+    "bone": "PawR",
+    "x": 185,
+    "y": 368,
+    "slot": "PawR",
+    "hidden": true
+  },
+  {
+    "id": "PawL_0",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": false
+  },
+  {
+    "id": "PawL_1",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_2",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_3",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_4",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_5",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_6",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_7",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_8",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_9",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_10",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_11",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_12",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_13",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_14",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_15",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_16",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_17",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_18",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_19",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_20",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_21",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_22",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_23",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "PawL_24",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "Reach1",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "Reach2",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "Reach3",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  },
+  {
+    "id": "Reach4",
+    "bone": "PawL",
+    "x": 405,
+    "y": 368,
+    "slot": "PawL",
+    "hidden": true
+  }
+]

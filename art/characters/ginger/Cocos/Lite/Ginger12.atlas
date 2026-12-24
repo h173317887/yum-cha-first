@@ -1,0 +1,201 @@
+Ginger12.png
+size: 1024, 1024
+filter: Linear, Linear
+ArmL
+bounds: 365, 229, 90, 146
+ArmR
+bounds: 837, 141, 90, 146
+Bell
+bounds: 500, 550, 75, 71
+Bow
+bounds: 687, 106, 148, 117
+BrowL
+bounds: 131, 786, 37, 14
+BrowR
+bounds: 131, 786, 37, 14
+EarL
+bounds: 542, 106, 143, 135
+EarR
+bounds: 845, 2, 146, 137
+Face
+bounds: 2, 2, 361, 260
+Grin1
+bounds: 73, 979, 75, 23
+Grin2
+bounds: 277, 351, 75, 24
+Grin3
+bounds: 2, 951, 75, 26
+Grin4
+bounds: 64, 835, 75, 28
+Grin5
+bounds: 64, 802, 75, 31
+Grin6
+bounds: 131, 749, 75, 35
+IrisL
+bounds: 728, 315, 49, 54
+IrisR
+bounds: 2, 424, 49, 54
+LashL
+bounds: 2, 883, 67, 38
+LashR
+bounds: 2, 883, 67, 38
+Laugh
+bounds: 344, 463, 83, 69
+Nose
+bounds: 460, 645, 26, 17
+Omouth
+bounds: 306, 616, 22, 26
+Part1
+bounds: 82, 923, 72, 22
+Part2
+bounds: 156, 922, 66, 22
+Part3
+bounds: 754, 468, 60, 23
+Part4
+bounds: 779, 258, 55, 23
+Part5
+bounds: 817, 379, 49, 24
+Part6
+bounds: 639, 243, 43, 25
+PawL_0
+bounds: 2, 264, 97, 71
+PawL_1
+bounds: 754, 493, 96, 72
+PawL_10
+bounds: 653, 543, 62, 78
+PawL_11
+bounds: 489, 623, 60, 79
+PawL_12
+bounds: 306, 692, 59, 80
+PawL_13
+bounds: 69, 719, 60, 81
+PawL_14
+bounds: 242, 616, 62, 81
+PawL_15
+bounds: 586, 481, 65, 82
+PawL_16
+bounds: 950, 493, 69, 83
+PawL_17
+bounds: 269, 452, 73, 84
+PawL_18
+bounds: 283, 264, 77, 84
+PawL_19
+bounds: 200, 264, 81, 85
+PawL_2
+bounds: 85, 337, 94, 72
+PawL_20
+bounds: 817, 405, 84, 86
+PawL_21
+bounds: 639, 315, 87, 87
+PawL_22
+bounds: 457, 243, 89, 87
+PawL_23
+bounds: 687, 225, 90, 88
+PawL_24
+bounds: 929, 141, 90, 89
+PawL_3
+bounds: 85, 411, 92, 73
+PawL_4
+bounds: 179, 425, 88, 74
+PawL_5
+bounds: 92, 486, 84, 75
+PawL_6
+bounds: 88, 563, 80, 75
+PawL_7
+bounds: 344, 534, 75, 76
+PawL_8
+bounds: 170, 587, 70, 77
+PawL_9
+bounds: 421, 565, 66, 78
+PawR_0
+bounds: 101, 264, 97, 71
+PawR_1
+bounds: 852, 493, 96, 72
+PawR_10
+bounds: 577, 565, 62, 78
+PawR_11
+bounds: 398, 645, 60, 79
+PawR_12
+bounds: 220, 699, 59, 80
+PawR_13
+bounds: 2, 800, 60, 81
+PawR_14
+bounds: 156, 666, 62, 81
+PawR_15
+bounds: 2, 716, 65, 82
+PawR_16
+bounds: 429, 480, 69, 83
+PawR_17
+bounds: 178, 501, 73, 84
+PawR_18
+bounds: 371, 377, 77, 84
+PawR_19
+bounds: 2, 337, 81, 85
+PawR_2
+bounds: 181, 351, 94, 72
+PawR_20
+bounds: 903, 405, 84, 86
+PawR_21
+bounds: 728, 379, 87, 87
+PawR_22
+bounds: 548, 243, 89, 87
+PawR_23
+bounds: 779, 289, 90, 88
+PawR_24
+bounds: 929, 232, 90, 89
+PawR_3
+bounds: 277, 377, 92, 73
+PawR_4
+bounds: 2, 486, 88, 74
+PawR_5
+bounds: 2, 562, 84, 75
+PawR_6
+bounds: 2, 639, 80, 75
+PawR_7
+bounds: 253, 538, 75, 76
+PawR_8
+bounds: 84, 640, 70, 77
+PawR_9
+bounds: 330, 612, 66, 78
+Pout1
+bounds: 71, 894, 74, 27
+Pout2
+bounds: 2, 979, 69, 27
+Pout3
+bounds: 79, 951, 64, 26
+Pout4
+bounds: 147, 894, 60, 26
+Pout5
+bounds: 871, 289, 55, 28
+Pout6
+bounds: 145, 947, 50, 30
+Reach1
+bounds: 655, 468, 97, 73
+Reach2
+bounds: 556, 404, 97, 75
+Reach3
+bounds: 457, 332, 97, 78
+Reach4
+bounds: 871, 323, 97, 80
+SadMouth
+bounds: 779, 225, 49, 31
+Scarf
+bounds: 542, 2, 301, 102
+SmileL
+bounds: 71, 865, 75, 27
+SmileMouth
+bounds: 2, 923, 78, 26
+SmileR
+bounds: 71, 865, 75, 27
+Tail
+bounds: 365, 2, 175, 225
+WhiskersL
+bounds: 500, 481, 84, 67
+WhiskersR
+bounds: 450, 412, 87, 66
+WhiteL
+bounds: 655, 404, 66, 62
+WhiteR
+bounds: 556, 332, 66, 62
+Yawn
+bounds: 970, 323, 49, 63
