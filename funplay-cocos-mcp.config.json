@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 29829,
+  "portMode": "project",
+  "clientConfigEntries": {
+    "antigravity": {
+      "serverName": "cocos-yum-cha-firs-c07800",
+      "url": "http://127.0.0.1:29829/mcp/project/c0780025555ed040daa85073/",
+      "configPath": "C:\\Users\\Lenovo\\wechat-play\\饮茶先啦\\yum-cha-first\\.agents\\mcp_config.json",
+      "projectIdentity": "c0780025555ed040daa85073"
+    }
+  },
+  "toolProfile": "core",
+  "enabledTools": [],
+  "disabledTools": [],
+  "enabledToolCategories": [],
+  "disabledToolCategories": [],
+  "enableSessions": false,
+  "enableConsoleLogging": true,
+  "executeJavascriptSafetyChecks": true,
+  "autostart": true,
+  "maxInteractionLogEntries": 50,
+  "lastClientTargetId": "antigravity",
+  "activeToolProfileName": "",
+  "savedToolProfiles": [],
+  "language": "auto"
+}

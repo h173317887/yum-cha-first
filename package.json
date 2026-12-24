@@ -1,0 +1,8 @@
+{
+  "name": "yum-cha-first",
+  "uuid": "8c5a1e40-7b2d-4c9a-9f12-3a6e8d4b1c01",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "dependencies": {}
+}
