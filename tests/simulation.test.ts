@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { levels } from './levels';
-import { Clues, draw, mix, players, probabilities, score, seeded } from './players';
-import { simulate } from './simulation';
+import { casual, difficultyBand, Clues, draw, mix, players, probabilities, score, seeded } from './players';
+import { comparePlayers, simulate } from './simulation';
 
 test('等分等概率、平移不变、温度越高越均匀，非法输入报错', () => {
     assert.deepEqual(probabilities([1, 1], 2), [0.5, 0.5]);
@@ -50,21 +50,21 @@ test('各组按占比加权，比例可以更换，不混淆等量抽样和人�
 
 test('第 4 关对照策略与同种子复跑，不依赖参考路线', () => {
     const { config } = levels[3];
-    const r = simulate(config, 1500, 48);
-    assert.deepEqual(r, simulate({ ...config, referenceSolution: [999] }, 1500, 48));
-    assert.notDeepEqual(r.wins, simulate(config, 1500, 52).wins);
+    const r = comparePlayers(config, 1500, 48);
+    assert.deepEqual(r, comparePlayers({ ...config, referenceSolution: [999] }, 1500, 48));
+    assert.notDeepEqual(r.wins, comparePlayers(config, 1500, 52).wins);
     assert.equal(r.tall, 1);
     assert.equal(r.distinct, 1);
     assert(Math.abs(r.rates[0] - 0.5) < 1e-12);
     assert(r.rates[1] > r.rates[0] && r.rates[2] > r.rates[1]);
-    assert.throws(() => simulate(config, 0));
-    assert.throws(() => simulate({ ...config, stacks: [] }));
+    assert.throws(() => comparePlayers(config, 0));
+    assert.throws(() => comparePlayers({ ...config, stacks: [] }));
 });
 
 for (const { config } of levels) {
     test('第 ' + config.id + ' 关五种策略，固定抽样核对全局面计算', () => {
         const n = 10000;
-        const r = simulate(config, n);
+        const r = comparePlayers(config, n);
         assert.equal(r.rates.length, players.length);
         assert.equal(r.mixed, mix(r.rates));
         assert.equal(r.sampled, mix(r.wins.map(w => w / n)));
@@ -73,5 +73,45 @@ for (const { config } of levels) {
             const tolerance = 6 * Math.sqrt(rate * (1 - rate) / n) + 6 / n;
             assert(Math.abs(r.wins[i] / n - rate) <= tolerance, players[i].name);
         }
+    });
+}
+
+test('休闲基准只用六项偏好，揭开下层只加一次', () => {
+    const c: Clues = { direct: true, finish: false, height: 1, duplicate: false,
+        last: false, chain: false, platesInTwo: 2, platesInThree: 1 };
+    assert.equal(casual.temperature, 40);
+    assert.equal(score(casual, c), 100);
+    assert.equal(score(casual, { ...c, finish: true }), 150);
+    for (const height of [2, 3, 4]) {
+        assert.equal(score(casual, { ...c, height, chain: true, platesInTwo: 0, platesInThree: 0 }), 130);
+    }
+    const store = { ...c, direct: false };
+    assert.equal(score(casual, store), -10);
+    assert.equal(score(casual, { ...store, duplicate: true }), -30);
+    assert.equal(score(casual, { ...store, last: true }), -40);
+    assert.equal(score(casual, { ...store, height: 2, last: true, duplicate: true }), -20);
+});
+
+test('首发分档使用原始概率，边界取较容易一档', () => {
+    assert.deepEqual([1, .95, .8, .6, .4, .2, .19999].map(difficultyBand),
+        ['教学', '教学', '放松', '普通', '困难', '阶段挑战', '低于目标']);
+});
+
+test('休闲策略的第 4 关解法、种子复现和错误输入', () => {
+    const { config } = levels[3];
+    const result = simulate(config);
+    assert.deepEqual(result, simulate({ ...config, referenceSolution: [999] }));
+    assert.equal(Math.round(result.rate * 1000), 872);
+    assert.throws(() => simulate(config, 0));
+    assert.throws(() => simulate({ ...config, stacks: [] }));
+});
+
+for (const { config } of levels) {
+    test('首发基准第 ' + config.id + ' 关单一策略抽样核对全局面概率', () => {
+        const n = 10000;
+        const { rate, sampled, wins } = simulate(config, n);
+        assert(rate > 0 && rate <= 1);
+        assert.equal(sampled, wins / n);
+        assert(Math.abs(sampled - rate) <= 6 * Math.sqrt(rate * (1 - rate) / n) + 6 / n);
     });
 }

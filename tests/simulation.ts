@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { applyStackClick, createInitialState, getUsedPlateCount, serializeStateKey } from '../assets/scripts/core/GameEngine';
 import { GameState, LevelConfig } from '../assets/scripts/data/Types';
-import { Clues, draw, mix, players, probabilities, score, seeded } from './players';
+import { casual, Clues, Player, draw, mix, players, probabilities, score, seeded } from './players';
 
 interface Position {
     next: Position[];
@@ -17,11 +17,11 @@ const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.le
 
 // 先算各局面最多往前看两步的碟位信息，再计算各策略的选择概率。
 // 后续通关率仅供统计，不参与选动作。缓存只属于当前关卡。
-function build(config: LevelConfig) {
+function build(config: LevelConfig, profiles: readonly Player[]) {
     const memo = new Map<string, Position>();
     const dead = config.plateCount + 3;
     function terminal(win: number, pressure: number): Position {
-        return { next: [], probs: [], rates: players.map(() => win), minOne: pressure,
+        return { next: [], probs: [], rates: profiles.map(() => win), minOne: pressure,
             minTwo: pressure, tall: win, distinct: win };
     }
     const cleared = terminal(1, 0);
@@ -56,7 +56,7 @@ function build(config: LevelConfig) {
             });
         }
         assert(next.length > 0);
-        const probs = players.map(p => probabilities(clues.map(c => score(p, c)), p.temperature));
+        const probs = profiles.map(p => probabilities(clues.map(c => score(p, c)), p.temperature));
         const rates = probs.map((dist, j) => {
             if (next.every(node => node.rates[j] === 1)) return 1;
             return Math.min(1, dist.reduce((sum, p, i) => sum + p * next[i].rates[j], 0));
@@ -78,12 +78,12 @@ function build(config: LevelConfig) {
     return visit(createInitialState(config));
 }
 
-export function simulate(config: LevelConfig, trials = 10000, seed = 20261225) {
+function run(config: LevelConfig, profiles: readonly Player[], trials: number, seed: number) {
     if (!Number.isSafeInteger(trials) || trials < 1 || !Number.isSafeInteger(seed)) {
         throw new Error('模拟局数须为正整数，种子须为整数');
     }
-    const root = build(config);
-    const wins = players.map((_, j) => {
+    const root = build(config, profiles);
+    const wins = profiles.map((_, j) => {
         const random = seeded(seed + config.id * 101 + j);
         let count = 0;
         for (let round = 0; round < trials; round++) {
@@ -93,6 +93,16 @@ export function simulate(config: LevelConfig, trials = 10000, seed = 20261225) {
         }
         return count;
     });
-    return { wins, rates: root.rates, mixed: mix(root.rates), sampled: mix(wins.map(n => n / trials)),
-        tall: root.tall, distinct: root.distinct };
+    return { wins, rates: root.rates, tall: root.tall, distinct: root.distinct };
+}
+
+export function simulate(config: LevelConfig, trials = 10000, seed = 20261225) {
+    const r = run(config, [casual], trials, seed);
+    return { rate: r.rates[0], wins: r.wins[0], sampled: r.wins[0] / trials,
+        tall: r.tall, distinct: r.distinct };
+}
+
+export function comparePlayers(config: LevelConfig, trials = 10000, seed = 20261225) {
+    const r = run(config, players, trials, seed);
+    return { ...r, mixed: mix(r.rates), sampled: mix(r.wins.map(n => n / trials)) };
 }

@@ -3,9 +3,11 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test .build/tests/game.test.js .build/tests/simulation.test.js",
-    "difficulty": "npm run build && node .build/tests/difficulty.js",
-    "simulate": "npm run build && node .build/tests/report.js"
+    "test": "npm run build && node --test .build/tests/game.test.js .build/tests/simulation.test.js .build/tests/variants.test.js",
+    "difficulty": "npm run build && node .build/tests/baseline.js",
+    "simulate": "npm run build && node .build/tests/baseline.js",
+    "compare": "npm run build && node .build/tests/report.js",
+    "diagnose": "npm run build && node .build/tests/difficulty.js"
   },
   "devDependencies": {
     "@types/node": "22.18.6",

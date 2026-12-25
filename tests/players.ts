@@ -15,6 +15,23 @@ export interface Player {
     temperature: number;
 }
 
+// 首发唯一评估基准。能翻出下一层只加一次，不按剩余层数叠加。
+// 温度暂取原普通（35）与新手（45）之间的 40，尚未用真人回放校准。
+export const casual: Readonly<Player> = {
+    name: '休闲', share: 100, direct: 100, finish: 50, reveal: 30, height: 0,
+    duplicate: -20, last: -30, singleton: -10, chain: 0, depth: 1, pressure: 0, temperature: 40,
+};
+
+export function difficultyBand(rate: number): string {
+    if (rate >= 0.95) return '教学';
+    if (rate >= 0.80) return '放松';
+    if (rate >= 0.60) return '普通';
+    if (rate >= 0.40) return '困难';
+    if (rate >= 0.20) return '阶段挑战';
+    return '低于目标';
+}
+
+// 旧五类玩家只用于对照。
 export const players: readonly Player[] = [
     { name: '随性', share: 10, direct: 60, finish: 10, reveal: 0, height: 0,
         duplicate: 0, last: 0, singleton: 0, chain: 0, depth: 1, pressure: 0, temperature: 60 },
