@@ -152,11 +152,20 @@ test('第 15 关逐步对照美术回放和三个满碟场景，另验三份连�
     const legal = (s: GameState) => [...keys].filter((_, i) => previewStackClick(s, i).kind !== 'blocked').join('');
     const reserve = (s: string[]) => s.map(ch => ch === '-' ? null : food(ch));
     let state = play(15, '');
+    assert.deepEqual(state.stacks, replay.initial.map((pile: string) => [...pile].map(food)));
+    assert.deepEqual(state.allOrders.map(t => t.items.flatMap(it => Array(it.required).fill(it.type))),
+        replay.orders.map((ticket: string) => [...ticket].map(food)));
     let peak = 0;
     for (const [i, row] of replay.turns.entries()) {
+        assert.equal(row.step, i + 1);
         assert.equal(row.tap, route[i]);
         const move = applyStackClick(state, keys.indexOf(row.tap));
         assert(move.accepted);
+        if (i === 9) {
+            assert.equal(move.autoDeliveredCount, 2);
+            assert.deepEqual(move.events.filter(e => e.kind === 'deliver_from_plate')
+                .map(e => e.plateIndex), [1, 2]);
+        }
         peak = Math.max(peak, move.autoDeliveredCount);
         state = move.state;
         assert.deepEqual(state.stacks, [...row.stacks, ...row.cells].map(s => [...s].map(food)));
@@ -171,12 +180,13 @@ test('第 15 关逐步对照美术回放和三个满碟场景，另验三份连�
         const row = replay.checks[name];
         const s = play(15, row.sequence);
         assert.equal(s.status, name === 'stuck' ? 'stuck' : 'playing');
+        if (name === 'cellOnly') assert.equal(legal(s), 'AC');
         assert.equal(legal(s), row.legal);
         assert.deepEqual(s.plates, reserve(row.reserve));
     }
     state = play(15, '');
     peak = 0;
-    for (const key of '111222366A35345B5644CD') {
+    for (const key of '11122233AC354445B6566D') {
         const move = applyStackClick(state, keys.indexOf(key));
         assert(move.accepted);
         state = move.state;

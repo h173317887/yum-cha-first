@@ -1,3 +1,4 @@
+import { LEVEL_LAYOUTS } from './LevelLayouts';
 import { DimSumType, LevelConfig } from './Types';
 
 const CHAR_TO_DIMSUM: Record<string, DimSumType> = {
@@ -42,37 +43,14 @@ function parseOrder(tableId: number, str: string): { tableId: number; items: { t
     };
 }
 
-/**
- * 第 6 关 · 早茶正忙（美术与试玩基准关）
- * 初始蒸笼（从顶到底，后排 1~3，前排 4~6）：
- *   1: 虾包骨  2: 烧挞虾  3: 包骨烧
- *   4: 挞虾    5: 虾烧    6: 骨包
- * 依次出场的订单（共 8 桌）：
- *   #1 虾虾烧 / #2 包挞 / #3 虾虾 / #4 烧烧 / #5 包 / #6 骨骨 / #7 骨 / #8 包挞
- * 参考解法（1-based 摞号）：511222 544313 366（15 步，最多占 1 只碟）
- */
+// 美术与试玩基准关。保留顶层与前四步换单，版本 2 调整底层和后单。
+const [id, name, piles, , tickets] = LEVEL_LAYOUTS[5];
 export const LEVEL_6_CONFIG: LevelConfig = {
-    id: 6,
-    version: 1,
-    name: '早茶正忙',
-    stacks: [
-        parseStack('虾包骨'), // 1 · 后排左
-        parseStack('烧挞虾'), // 2 · 后排中
-        parseStack('包骨烧'), // 3 · 后排右
-        parseStack('挞虾'),   // 4 · 前排左
-        parseStack('虾烧'),   // 5 · 前排中
-        parseStack('骨包'),   // 6 · 前排右
-    ],
-    orders: [
-        parseOrder(1, '虾虾烧'),
-        parseOrder(2, '包挞'),
-        parseOrder(3, '虾虾'),
-        parseOrder(4, '烧烧'),
-        parseOrder(5, '包'),
-        parseOrder(6, '骨骨'),
-        parseOrder(7, '骨'),
-        parseOrder(8, '包挞'),
-    ],
+    id,
+    version: 2,
+    name,
+    stacks: piles.split(' ').map(parseStack),
+    orders: tickets.split(' ').map((ticket, i) => parseOrder(i + 1, ticket)),
     maxActiveOrders: 2,
     plateCount: 3,
     referenceSolution: [5, 1, 1, 2, 2, 2, 5, 4, 4, 3, 1, 3, 3, 6, 6],

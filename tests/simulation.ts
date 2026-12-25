@@ -1,3 +1,4 @@
+import { highestIndices } from './variants';
 import assert from 'node:assert/strict';
 import { applyStackClick, createInitialState, getUsedPlateCount, serializeStateKey } from '../assets/scripts/core/GameEngine';
 import { GameState, LevelConfig } from '../assets/scripts/data/Types';
@@ -9,6 +10,7 @@ interface Position {
     rates: number[];
     minOne: number;
     minTwo: number;
+    highest: number;
     tall: number;
     distinct: number;
 }
@@ -22,7 +24,7 @@ function build(config: LevelConfig, profiles: readonly Player[]) {
     const dead = config.plateCount + 3;
     function terminal(win: number, pressure: number): Position {
         return { next: [], probs: [], rates: profiles.map(() => win), minOne: pressure,
-            minTwo: pressure, tall: win, distinct: win };
+            minTwo: pressure, highest: win, tall: win, distinct: win };
     }
     const cleared = terminal(1, 0);
     const stuck = terminal(0, dead);
@@ -62,14 +64,14 @@ function build(config: LevelConfig, profiles: readonly Player[]) {
             return Math.min(1, dist.reduce((sum, p, i) => sum + p * next[i].rates[j], 0));
         });
 
-        // 两个确定性偏好作对照，符合条件的动作等概率选。没有首选时回退到合法动作。
-        const canDeliver = clues.some(c => c.direct);
-        const tallest = Math.max(...clues.filter(c => !canDeliver || c.direct).map(c => c.height));
-        const high = next.filter((_, i) => (!canDeliver || clues[i].direct) && clues[i].height === tallest);
+        // 两种机械策略独立计算，同高的每个可点击位置等概率。
+        const highest = highestIndices(clues, false);
+        const directThenHigh = highestIndices(clues, true);
         const unique = next.filter((_, i) => !clues[i].duplicate);
         const node = {
             next, probs, rates, minOne, minTwo: Math.min(...next.map(c => c.minOne)),
-            tall: mean(high.map(c => c.tall)),
+            highest: mean(highest.map(i => next[i].highest)),
+            tall: mean(directThenHigh.map(i => next[i].tall)),
             distinct: mean((unique.length ? unique : next).map(c => c.distinct)),
         };
         memo.set(key, node);
@@ -93,13 +95,13 @@ function run(config: LevelConfig, profiles: readonly Player[], trials: number, s
         }
         return count;
     });
-    return { wins, rates: root.rates, tall: root.tall, distinct: root.distinct };
+    return { wins, rates: root.rates, highest: root.highest, tall: root.tall, distinct: root.distinct };
 }
 
 export function simulate(config: LevelConfig, trials = 10000, seed = 20261225) {
     const r = run(config, [casual], trials, seed);
     return { rate: r.rates[0], wins: r.wins[0], sampled: r.wins[0] / trials,
-        tall: r.tall, distinct: r.distinct };
+        highest: r.highest, tall: r.tall, distinct: r.distinct };
 }
 
 export function comparePlayers(config: LevelConfig, trials = 10000, seed = 20261225) {
