@@ -1,12 +1,12 @@
 # 饮茶先啦 · 橘猫店主
 
-当前采用 Ginger12-Reach 版，包含 12 个动作。保留原文件名以兼容已有链接。拉取仓库后，用浏览器打开 [Ginger12-Refined.html](Ginger12-Refined.html) 可离线预览。用 Rigby2D 打开 [Ginger12-Refined.rigby](Ginger12-Refined.rigby) 可编辑骨骼和关键帧。
+Ginger18 保留原有 12 个动作，新增 6 个引导动作。先看 [动作连播](Ginger18-Review.mp4)，或下载 [离线预览](Ginger18-Guide.html) 用浏览器逐个慢放。预览默认循环新增动作，勾选「叠加说话」可检查嘴型。用 Rigby2D 打开 [可编辑工程](Ginger18-Guide.rigby) 修改骨骼和关键帧。
 
 本目录位于 Cocos 的 `assets/` 外。游戏目前仍由 [CatView.ts](../../../assets/scripts/ui/CatView.ts) 控制原有六张表情图，本次只收录资产。
 
 ## 角色结构
 
-共 27 根骨骼、29 个插槽和 285 个图像附件。左右按小猫自身方向命名，R 在屏幕左侧。前臂和掌背使用连续轮廓，手腕跟随前臂，爪尖与肉垫逐步换图。伸爪指引使用独立的 ReachBack 和 ReachFur 贴图。面部表情结合了眼皮遮罩、瞳孔和眉毛骨骼、嘴形附件。
+共 27 根骨骼、29 个插槽和 285 张图像，左右伸爪共用部分贴图。左右按小猫自身方向命名，R 在屏幕左侧。前臂和掌背使用连续轮廓，手腕跟随前臂，爪尖与肉垫逐步换图。伸爪指引使用独立的 ReachBack 和 ReachFur 贴图。面部表情结合了眼皮遮罩、瞳孔和眉毛骨骼、嘴形附件。
 
 ## 动作与触发
 
@@ -24,13 +24,19 @@
 | sad | 1.2 | 无合法操作，捂脸后看向撤回位置，默认左下 |
 | cheer | 1.5 | 过关，两只爪子错开翻掌庆祝 |
 | wave | 1.5 | 第 15 关结束，挥爪告别 |
+| approve | 0.7 | 第一笼送到，眯眼点头 |
+| curious | 1.4 | 等待操作，歪头后看向右下 |
+| talk | 1.2 | 独立嘴部轨道，配合气泡 |
+| point_left | 1.0 | 看向屏幕左下，伸爪指引 |
+| point_down | 1.0 | 向下指引中间目标 |
+| point_right | 1.0 | 看向屏幕右下，伸爪指引 |
 
-末两项采用 cheer 和 wave 作为工程标识。手动播放时，look 与 sad 在最后一帧定住，游戏里用混合过渡返回 idle。角色原点位于 624 × 472 预览窗口中心。enter 的起始姿势在窗口下方，需用柜台前景或遮罩挡住下方，避免从 UI 外穿入。
+手动播放时，look 与 sad 在最后一帧定住，游戏里用混合过渡返回 idle。预览窗口为 624 × 544，角色原点在距左边 312、距顶部 236 的位置。底部比旧版多留 72 个单位，防止伸爪时裁掉爪尖。enter 的起始姿势在窗口下方，需用柜台前景或遮罩挡住下方，避免从 UI 外穿入。
 
 ## 在 Cocos Creator 3.8.8 中试接
 
 1. 从 [Rigby2D Releases](https://github.com/jaisurya-dev-art/rigby2d/releases) 取得适配的 rigby2d-cocos 运行库，保留其 .meta 文件，按 [官方说明](https://rigby2d.com/docs/runtimes.html) 安装到 assets。
-2. 先用 Cocos/Lite 文件夹里的三个同名文件。将 JSON、atlas、PNG 放在一起，添加 RigbySkeleton 组件，指定生成的 Skeleton Data 资源。HD 为同名高清备选，选一套即可。两套都按同一骨骼坐标导出。静态 RGBA8 图集大小约 4 MiB 和 16 MiB，未计入引擎、额外拷贝、mipmap 等开销。
+2. 先用 Cocos/Lite 文件夹里的 Ginger18.json、Ginger18.atlas 和 Ginger18.png。将 JSON、atlas、PNG 放在一起，添加 RigbySkeleton 组件，指定生成的 Skeleton Data 资源。HD 为同名高清备选，选一套即可。两套都按同一骨骼坐标导出。静态 RGBA8 图集大小约 4 MiB 和 16 MiB，未计入引擎、额外拷贝、mipmap 等开销。
 3. 可选用 Cocos/GingerDriver.ts。等 RigbySkeleton 加载完成再创建，每只猫用自己的组件与骨骼实例。控制器会调整该实例中 look 与 sad 的关键帧。传入归一化的屏幕相对位移，右和下为正。若用 Y 向上的引擎坐标，先对相对 Y 取反。可按眼睛中心到目标的方向归一化。point 是固定向右的伸爪姿势。
 4. 在 update(dt) 中调用 driver.tick(dt)。玩家有操作时调用 driver.activity()。随机眨眼、抖耳和停手打哈欠由这个控制器计时。业务层自己判断连桌、空碟、提示、死局、通关与第 15 关结束，然后调用相应动作。游戏暂停和结算时同步暂停计时。
 
@@ -39,7 +45,11 @@ import { GingerDriver } from './GingerDriver'
 // rig 是已加载好角色的 RigbySkeleton 组件。
 const driver = new GingerDriver(rig)
 driver.play('enter')
-// 以下每行是不同事件的调用示例，按需分开触发。
+// 第一关的引导事件中先伸爪，再叠加嘴型。
+// driver.play('point_left')
+// driver.play('talk')
+// 气泡提前关闭时调用 driver.stopTalking()。
+// 首笼送达时调用 driver.play('approve')，玩家犹豫时可播放 curious。
 // driver.play('look', 0.9, 0.35)
 // driver.play('sad', -0.8, 0.9)
 // driver.play('combo')
@@ -55,9 +65,9 @@ driver.play('enter')
 
 ## 验证范围
 
-使用预览页内嵌的 Rigby2D JavaScript 运行库读取两套图集及骨骼数据，检查全部 12 条时间线的附件引用。尚未在 Cocos 工程内编译或真机运行。接入后请检查遮罩、叠层、目标坐标、手腕与耳部边缘，并在微信开发者工具及真机上检查纹理、内存和帧率。
+使用预览页内嵌的 Rigby2D JavaScript 运行库读取两套图集及骨骼数据，检查全部 18 条时间线的附件引用。尚未在 Cocos 工程内编译或真机运行。接入后请检查遮罩、叠层、目标坐标、手腕与耳部边缘，并在微信开发者工具及真机上检查纹理、内存和帧率。
 
-## 这一版的复查记录
+## 原有动作的复查记录
 
 | 动作 | 复看时注意到的问题 | 这一版的处理 |
 | --- | --- | --- |
@@ -76,4 +86,4 @@ driver.play('enter')
 
 HD 和 Lite 分别使用一张 2048 × 2048 和 1024 × 1024 的图集。导出时裁掉透明区并校正局部偏移，重复贴图共用区域。嘴形和掌面使用局部替换，极慢速查看仍可能看见相邻角度的区别。两套导出均需要支持裁剪附件才能正确显示眨眼。
 
-附带控制器在组件提供 clearTrack 时将随机眨眼和抖耳放到轨道 1，底层继续播放呼吸。请为其预留轨道 0 和 1。缺少 clearTrack 时沿用单轨播放。控制器中的时间以秒为单位。
+附带控制器在组件提供 clearTrack 时将随机眨眼和抖耳放到轨道 1，底层继续播放呼吸。轨道 2 播放 talk，默认 1.2 秒后清除，切换主动作也会结束说话。预览中的口型会适配手势时长。缺少 clearTrack 时沿用单轨播放，主动作进行时跳过叠加说话。控制器中的时间以秒为单位。

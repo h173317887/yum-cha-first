@@ -1,6 +1,13 @@
 // @ts-nocheck
 export const specs=[
- ['enter',.8,'趴台招呼','进入关卡'],['idle',3,'呼吸待机','正常游玩'],['blink',.2,'双眼眨眼','随机触发'],['ear_twitch',.4,'耳朵抖动','随机触发'],['yawn',2,'哈欠伸懒腰','停手约 10 秒'],['combo',.8,'眯眼扫尾','连成两桌'],['nervous',.6,'紧张下看','只剩一只空碟'],['look',.4,'观察目标','使用提示'],['point',.8,'伸爪指引','找到可靠解法'],['sad',1.2,'捂脸看撤回','无合法操作'],['cheer',1.5,'翻掌欢呼','成功通关'],['wave',1.5,'挥爪告别','第 15 关收档']]
+ ['enter',.8,'趴台招呼','进入关卡'],['idle',3,'呼吸待机','正常游玩'],['blink',.2,'双眼眨眼','随机触发'],['ear_twitch',.4,'耳朵抖动','随机触发'],['yawn',2,'哈欠伸懒腰','停手约 10 秒'],['combo',.8,'眯眼扫尾','连成两桌'],['nervous',.6,'紧张下看','只剩一只空碟'],['look',.4,'观察目标','使用提示'],['point',.8,'伸爪指引','找到可靠解法'],['sad',1.2,'捂脸看撤回','无合法操作'],['cheer',1.5,'翻掌欢呼','成功通关'],['wave',1.5,'挥爪告别','第 15 关收档'],
+ ['approve',.7,'开心点头','第一笼送到'],
+ ['curious',1.4,'歪头张望','等你动手'],
+ ['talk',1.2,'招呼说话','可叠加的嘴部轨道'],
+ ['point_left',1,'指向左下','左侧目标'],
+ ['point_down',1,'指向下方','中间目标'],
+ ['point_right',1,'指向右下','右侧目标']
+]
 export const clamp=x=>Math.max(0,Math.min(1,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
 export function sample(name,t,{tx=1,ty=0,undoX=-.82,undoY=.92}={}){
@@ -130,7 +137,7 @@ export function aim(sk,name,x,y){
  const tracks=anim.bones.filter(t=>!names.includes(sk.bones[t.bone].name))
  for(let key of names){
   const bone=sk.bones.findIndex(b=>b.name===key)
-  if(bone<0)throw Error('Missing Ginger12 bone '+key)
+  if(bone<0)throw Error('Missing Ginger18 bone '+key)
   let row={bone,translate:[],rotate:[],scale:[],shear:[],translateX:[],translateY:[],scaleX:[],scaleY:[],shearX:[],shearY:[],inherit:[]}
   for(let i=0;i<=count;i++){
    let a=frames[i][key],b=rest[key]
@@ -152,7 +159,7 @@ export function aim(sk,name,x,y){
 }
 
 
-/** Attach one driver per RigbySkeleton after it has loaded Ginger12.
+/** Attach one driver per RigbySkeleton after it has loaded Ginger18.
  * Screen positions use normalized x to the right and y down from the eyes.
  * Game rules decide when to call play, activity and tick.
  */
@@ -160,26 +167,43 @@ export class GingerDriver {
   private rig: any
   private busy=0
   private accent=0
+  private speech=0
   private stopped=0
   private nextBlink=2.6
   private nextEar=5.3
   private yawned=false
   private finished=false
   constructor(rig: any) {
-    if (!rig?.skeleton?.animations?.some((a:any)=>a.name==='look')) throw Error('Load Ginger12 before constructing GingerDriver')
+    if (!specs.every(([name])=>rig?.skeleton?.animations?.some((a:any)=>a.name===name))) throw Error('Load Ginger18 before constructing GingerDriver')
     this.rig=rig
     this.play('idle')
   }
   activity(){this.stopped=0;this.yawned=false}
+  stopTalking(){
+    if(this.speech>0)this.rig.clearTrack(2)
+    this.speech=0
+  }
   play(name:string, x?:number, y?:number){
     const row=specs.find(s=>s[0]===name)
-    if(!row) throw Error('Unknown Ginger12 action '+name)
+    if(!row) throw Error('Unknown Ginger18 action '+name)
+    // Speech keys only the mouth. Start the gesture first, then overlay speech.
+    if(name==='talk'){
+      if(this.finished)return
+      if(typeof this.rig.clearTrack==='function'){
+        this.rig.setAnimation(2,name,false,0)
+        this.speech=Number(row[1])
+        return
+      }
+      // A single track cannot overlay a gesture. Keep the gesture if busy.
+      if(this.busy>0)return
+    }
     if(this.accent>0){this.rig.clearTrack(1);this.accent=0}
     if((name==='blink'||name==='ear_twitch')&&!this.finished&&!this.busy&&typeof this.rig.clearTrack==='function'){
       this.rig.setAnimation(1,name,false,0)
       this.accent=Number(row[1])
       return
     }
+    this.stopTalking()
     if(name==='look'||name==='sad'){
       aim(this.rig.skeleton,name,x??(name==='look'?1:-.82),y??(name==='look'?0:.92))
     }
@@ -201,7 +225,11 @@ export class GingerDriver {
       this.accent=Math.max(0,this.accent-dt)
       if(!this.accent)this.rig.clearTrack(1)
     }
-    if(this.busy>0||this.accent>0)return
+    if(this.speech>0){
+      if(dt>=this.speech)this.stopTalking()
+      else this.speech-=dt
+    }
+    if(this.busy>0||this.accent>0||this.speech>0)return
     if(!this.yawned&&this.stopped>=10){
       this.yawned=true;this.play('yawn')
     }else if(this.nextBlink<=0){
