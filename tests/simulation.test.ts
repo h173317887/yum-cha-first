@@ -115,3 +115,19 @@ for (const { config } of levels) {
         assert(Math.abs(sampled - rate) <= 6 * Math.sqrt(rate * (1 - rate) / n) + 6 / n);
     });
 }
+
+test('无失败时不报告延迟，教学关没有关键分支', () => {
+    const q = simulate(levels[0].config, 1).quality;
+    assert.deepEqual(q, { one: 1, two: 1, gain: 0, decisions: 0, failure: null });
+});
+
+test('第 4 关按成功和失败分别归一化，统计首次无解与实际卡住的间隔', () => {
+    const q = simulate(levels[3].config, 1).quality;
+    assert(Math.abs(q.gain - 1 / 6) < 1e-9);
+    assert.equal(q.decisions.toFixed(3), '1.277');
+    assert(q.failure);
+    assert.equal(q.failure.step, 5);
+    assert.equal(q.failure.share.toFixed(3), '0.727');
+    assert.equal(q.failure.delay.toFixed(3), '0.714');
+    assert.equal(q.failure.late, 0);
+});

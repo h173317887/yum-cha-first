@@ -186,7 +186,7 @@ test('第 15 关逐步对照美术回放和三个满碟场景，另验三份连�
     }
     state = play(15, '');
     peak = 0;
-    for (const key of '11122233AC354445B6566D') {
+    for (const key of '111222333555AC6B6D4446') {
         const move = applyStackClick(state, keys.indexOf(key));
         assert(move.accepted);
         state = move.state;
@@ -203,4 +203,41 @@ test('第 4 关按每步等概率计算，首步都有解，看两步能避开�
     assert(Math.abs(result.direct - 0.5) < 1e-10);
     assert.deepEqual(result.lostPairs, [[2, 3], [3, 2]]);
     assert.equal(result.lookahead, 1);
+});
+
+for (const [id, prefix, stack, cell] of [[13, '234ACD', '4', 'B'], [14, '5C', '5', 'D']] as const) {
+    test('第 ' + id + ' 关同菜都能直送，先揭笼才能保留解法', () => {
+        const s = play(id, prefix);
+        const index = (key: string) => levels[id - 1].keys.indexOf(key);
+        assert.equal(s.stacks[index(stack)][0], s.stacks[index(cell)][0]);
+        for (const key of [stack, cell]) {
+            assert.equal(previewStackClick(s, index(key)).kind, 'order');
+        }
+        assert.equal(solveHint(play(id, prefix + stack)).status, 'found');
+        assert.equal(solveHint(play(id, prefix + cell)).status, 'unsolvable');
+    });
+}
+
+test('收档关第八步有两种取法能露出马拉糕并保留解法', () => {
+    const s = play(15, '234AC66');
+    const { keys } = levels[14];
+    const winning = [...keys].filter((_, i) => {
+        const r = applyStackClick(s, i);
+        if (!r.accepted) return false;
+        const hint = solveHint(r.state);
+        assert.notEqual(hint.status, 'timeout');
+        return hint.status === 'found';
+    });
+    assert.deepEqual(winning, ['2', '3']);
+    for (const key of winning) assert.equal(play(15, '234AC66' + key).stacks[keys.indexOf(key)][0], food('糕'));
+});
+
+test('第 10 关旧版延迟五步的失败路线，在第 13 步仍有解', () => {
+    const s = play(10, '1123564555662');
+    assert.equal(solveHint(s).status, 'found');
+});
+
+test('第 8 关仅剩一碟时，两摞排骨下方的点心影响后续', () => {
+    assert.equal(solveHint(play(8, '113')).status, 'unsolvable');
+    assert.equal(solveHint(play(8, '114')).status, 'found');
 });
